@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دعوة زفاف عاصم وخلود</title>
+<meta name="claude:search" content="صفحة دعوة زفاف عاصم وخلود. غلاف أخضر وذهبي يُسحب لأعلى لتظهر الدعوة، وفيها آية المودة والرحمة وأسماء العائلتين ومواعيد الغداء والحناء والزفاف ومكان القاعة. تشبه كارت دعوة إلكتروني.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap">
+<style>
+:root{--ink:#0e2a22;--ink2:#143a2f;--gold:#c9a24b;--gold2:#e6cd8a;--cream:#fbf5e6;--cream2:#f1e6c8;--text:#3b3220;
+--ruq:"Aref Ruqaa","Amiri","Noto Naskh Arabic",serif;--nas:"Amiri","Noto Naskh Arabic",serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--cream);color:var(--text);font-family:var(--nas);font-size:20px;line-height:1.9}
+body.locked{overflow:hidden;height:100%}
+
+/* cover */
+#cover{position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at 50% 40%,var(--ink2),var(--ink) 70%);color:var(--gold2);
+display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;touch-action:none;
+transition:transform .9s cubic-bezier(.7,0,.2,1);will-change:transform;padding:24px;
+border-bottom:3px solid var(--gold);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#cover.dragging{transition:none}
+#cover.open{transform:translateY(-105%)}
+.frame{position:absolute;inset:14px;border:1px solid rgba(201,162,75,.55);border-radius:6px;pointer-events:none}
+.frame::after{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,75,.25);border-radius:4px}
+.corner{position:absolute;width:120px;height:120px;color:var(--gold);opacity:.9;pointer-events:none}
+.c1{top:18px;right:18px}.c2{top:18px;left:18px;transform:scaleX(-1)}
+.c3{bottom:18px;right:18px;transform:scaleY(-1)}.c4{bottom:18px;left:18px;transform:scale(-1,-1)}
+.cv-small{font-family:var(--ruq);font-size:24px;margin:0 0 10px;color:var(--gold2)}
+.cv-names{font-family:var(--ruq);font-weight:700;font-size:clamp(54px,16vw,96px);line-height:1.25;margin:0;color:#f3deaa;text-shadow:0 2px 18px rgba(201,162,75,.35)}
+.cv-names span{display:block;font-size:.42em;color:var(--gold);line-height:1}
+.cv-date{margin:18px 0 0;font-size:22px;color:var(--gold2)}
+.swipe{position:absolute;bottom:calc(36px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:4px;
+background:none;border:0;color:var(--gold2);font:inherit;font-size:19px;cursor:pointer}
+.swipe svg{width:30px;height:30px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(4px);opacity:.5}50%{transform:translateY(-8px);opacity:1}}
+.swipe:focus-visible{outline:2px solid var(--gold2);outline-offset:6px;border-radius:8px}
+
+/* invitation */
+main{max-width:640px;margin:0 auto;padding:0 22px 60px;text-align:center}
+.hero{padding:56px 0 30px;position:relative}
+.bism{font-family:var(--ruq);font-size:26px;color:var(--gold);margin:0 0 26px}
+.ayah{font-size:clamp(24px,6vw,30px);line-height:2.2;color:#2a2312;margin:0;font-weight:700}
+.ref{font-size:17px;color:#8a7440;margin:6px 0 0}
+.div{display:flex;align-items:center;gap:12px;margin:34px auto;color:var(--gold);max-width:340px}
+.div::before,.div::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.div::after{transform:scaleX(-1)}
+.div svg{width:22px;height:22px}
+.lead{font-size:22px;margin:0}
+.couple{margin:6px 0 0;font-family:var(--ruq);font-weight:700;line-height:1.3;font-size:clamp(58px,17vw,92px);color:var(--ink)}
+.couple .amp{display:block;font-size:.4em;color:var(--gold);line-height:1}
+.sub{font-size:18px;color:#7a6a45;margin:4px 0 0}
+.fam{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:right;margin-top:6px}
+.fam section{border-top:2px solid var(--gold);padding-top:10px}
+.fam h3{font-family:var(--ruq);font-size:20px;margin:0 0 6px;color:var(--ink);line-height:1.6}
+.fam p{margin:0 0 6px;font-size:17px;line-height:1.55}
+.fam small{display:block;color:#7a6a45;font-size:15px}
+.events{display:grid;gap:16px;margin-top:8px}
+.ev{background:var(--cream2);border:1px solid rgba(201,162,75,.6);border-radius:14px;padding:20px 18px;position:relative}
+.ev::before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,162,75,.4);border-radius:10px;pointer-events:none}
+.ev h3{font-family:var(--ruq);font-size:28px;color:var(--ink);margin:0}
+.ev .day{font-size:21px;margin:2px 0 0}
+.ev .where{font-size:19px;color:#5a4d2e;margin:4px 0 0}
+.main-ev{background:var(--ink);color:var(--gold2);border-color:var(--gold)}
+.main-ev h3{color:#f3deaa}.main-ev .where{color:var(--gold2)}
+.btn{display:inline-block;margin-top:14px;padding:8px 22px;border-radius:999px;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:700;font-size:18px}
+.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.count{display:flex;justify-content:center;gap:14px;margin:8px 0 0}
+.count b{display:block;font-family:var(--ruq);font-size:44px;color:var(--ink);line-height:1.2}
+.count span{font-size:17px;color:#7a6a45}
+.end{font-family:var(--ruq);font-size:24px;color:var(--ink);margin:0}
+@media(max-width:480px){.fam{grid-template-columns:1fr}.corner{width:84px;height:84px}}
+@media(prefers-reduced-motion:reduce){#cover{transition-duration:.01s}.swipe svg{animation:none}}
+</style>
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="orn" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+  <path d="M4 4H70M4 4V70"/>
+  <path d="M14 14H52C64 14 70 22 66 30C62 38 52 34 54 27"/>
+  <path d="M14 14V52C14 64 22 70 30 66C38 62 34 52 27 54"/>
+  <path d="M26 26C40 26 46 40 36 48C28 54 20 46 26 40"/>
+  <circle cx="40" cy="40" r="3" fill="currentColor"/>
+  <path d="M78 4C90 4 96 12 92 18M4 78C4 90 12 96 18 92"/>
+ </symbol>
+ <symbol id="dia" viewBox="0 0 24 24"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="currentColor"/></symbol>
+</svg>
+
+<div id="cover" role="region" aria-label="غلاف الدعوة">
+  <div class="frame"></div>
+  <svg class="corner c1" aria-hidden="true"><use href="#orn"/></svg>
+  <svg class="corner c2" aria-hidden="true"><use href="#orn"/></svg>
+  <svg class="corner c3" aria-hidden="true"><use href="#orn"/></svg>
+  <svg class="corner c4" aria-hidden="true"><use href="#orn"/></svg>
+  <p class="cv-small">بسم الله الرحمن الرحيم</p>
+  <h1 class="cv-names">عاصم<span>و</span>خلود</h1>
+  <p class="cv-date">حفل زفاف · الجمعة ٢٥ ديسمبر ٢٠٢٦</p>
+  <button class="swipe" id="openBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6M6 20l6-6 6 6"/></svg>
+    اسحب لأعلى لفتح الدعوة
+  </button>
+</div>
+
+<main>
+  <section class="hero">
+    <p class="bism">بسم الله الرحمن الرحيم</p>
+    <p class="ayah">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
+    <p class="ref">صدق الله العظيم · سورة الروم، الآية ٢١</p>
+    <div class="div"><svg aria-hidden="true"><use href="#dia"/></svg></div>
+    <p class="lead">يتشرف بدعوتكم لحضور حفل زفاف</p>
+    <h2 class="couple">عاصم<span class="amp">و</span>خلود</h2>
+    <p class="sub">وزُفَّ بنعمة الله تعالى</p>
+  </section>
+
+  <div class="div"><svg aria-hidden="true"><use href="#dia"/></svg></div>
+
+  <div class="fam">
+    <section>
+      <h3>نجل الأول الأستاذ / محمد عبد الغني</h3>
+      <p>العريس: عاصم<small>محاسب بالسعودية</small></p>
+      <p>آل يونس بطمبو وآل عمران بابشاق</p>
+    </section>
+    <section>
+      <h3>كريمة الحاج / ياسين محمد اسماعيل</h3>
+      <p>العروس: خلود<small>بكالوريوس تربية نوعية</small></p>
+      <p>عائلة المرحوم الحاج محمد اسماعيل (بولاكامين مباحث مطاي)</p>
+    </section>
+  </div>
+
+  <div class="div"><svg aria-hidden="true"><use href="#dia"/></svg></div>
+
+  <div class="events">
+    <article class="ev">
+      <h3>تناول الغداء</h3>
+      <p class="day">الخميس ٢٤ ديسمبر ٢٠٢٦</p>
+      <p class="where">بمنزل والد العروسة</p>
+    </article>
+    <article class="ev">
+      <h3>حفل الحنة</h3>
+      <p class="day">الخميس ٢٤ ديسمبر ٢٠٢٦</p>
+      <p class="where">بمنزل والد العروسة</p>
+    </article>
+    <article class="ev main-ev">
+      <h3>حفل الزفاف</h3>
+      <p class="day">الجمعة ٢٥ ديسمبر ٢٠٢٦</p>
+      <p class="where">بقاعة السرايا، ببني مزار</p>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%D9%82%D8%A7%D8%B9%D8%A9+%D8%A7%D9%84%D8%B3%D8%B1%D8%A7%D9%8A%D8%A7+%D8%A8%D9%86%D9%8A+%D9%85%D8%B2%D8%A7%D8%B1">افتح الموقع على الخريطة</a>
+    </article>
+  </div>
+
+  <div class="div"><svg aria-hidden="true"><use href="#dia"/></svg></div>
+
+  <div class="count" id="count" aria-live="off"></div>
+
+  <div class="div"><svg aria-hidden="true"><use href="#dia"/></svg></div>
+  <p class="end">دُمتُم ودامتِ الأفراح بحياتكم وبالجمع</p>
+</main>
+
+<script>
+(function(){
+  var cover=document.getElementById('cover'),btn=document.getElementById('openBtn');
+  var startY=null,dy=0,opened=false;
+  function open(){
+    if(opened)return;opened=true;
+    cover.style.transform='';cover.classList.remove('dragging');cover.classList.add('open');
+    document.body.classList.remove('locked');
+    setTimeout(function(){cover.style.display='none';window.scrollTo(0,0)},950);
+  }
+  cover.addEventListener('pointerdown',function(e){startY=e.clientY;dy=0;cover.classList.add('dragging');try{cover.setPointerCapture(e.pointerId)}catch(_){}});
+  cover.addEventListener('pointermove',function(e){
+    if(startY===null)return;
+    dy=Math.min(0,e.clientY-startY);
+    cover.style.transform='translateY('+dy+'px)';
+  });
+  function end(){
+    if(startY===null)return;
+    var moved=dy;startY=null;cover.classList.remove('dragging');
+    if(moved<-90)open();else cover.style.transform='';
+  }
+  cover.addEventListener('pointerup',end);
+  cover.addEventListener('pointercancel',end);
+  btn.addEventListener('click',function(){if(Math.abs(dy)<5)open()});
+  cover.addEventListener('wheel',function(e){if(e.deltaY>20)open()},{passive:true});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowUp'||e.key==='ArrowDown'||e.key==='Enter'||e.key===' ')open()});
+
+  var box=document.getElementById('count');
+  var target=new Date(2026,11,25,0,0,0).getTime();
+  var nf=new Intl.NumberFormat('ar-EG');
+  function tick(){
+    var d=target-Date.now();
+    if(d<=0){box.innerHTML='<div><b>اليوم</b><span>يوم الفرح</span></div>';return}
+    var days=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4);
+    box.innerHTML=[[days,'يوم'],[h,'ساعة'],[m,'دقيقة']].map(function(x){return '<div><b>'+nf.format(x[0])+'</b><span>'+x[1]+'</span></div>'}).join('');
+  }
+  tick();setInterval(tick,30000);
+})();
+</script>
+</body>
+</html>
